@@ -20,7 +20,7 @@ $ apkdiff/apkdiff.py build/output/apks/project-release-unsigned.apk path/to/Sign
 
 Since version 3.15.0 Signal for Android has supported reproducible builds. This is achieved by replicating the build environment as a Docker container. You'll need to build and run the container, compile Signal inside the container and then compare the resulted APK to the APK that is distributed in the Google Play Store.
 
-The command line parts in this guide are written for Linux in mind but with little modifications you can adapt them to OS X and Windows. In the following sections we will use `3.15.2` as an example Signal version. You'll just need to replace all occurrences of `3.15.2` with the version number you are about to verify.
+The command line parts in this guide are written for Linux but with some little modifications you can adapt them to OS X and Windows. In the following sections we will use `3.15.2` as an example Signal version. You'll just need to replace all occurrences of `3.15.2` with the version number you are about to verify.
 
 ## Getting the Google Play Store version of Signal APK
 
