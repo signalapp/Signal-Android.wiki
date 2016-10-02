@@ -10,7 +10,6 @@ Community contributed material:
 * [[Publicity material]]
 * [[How to build Signal from the sources]] - for newbies and experts
 * [[Translation workflow]] - how message keys and translations are handled
-* [[Backup and restore Signal messages]]
 * [[Pairing your Android Virtual Device with the desktop version]]
 * [[BitHub Rewards]]
 * [[Reproducible Builds]]
