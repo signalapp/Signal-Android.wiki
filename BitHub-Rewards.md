@@ -2,7 +2,7 @@
 
 ## TL;DR
 ##### Want Bitcoins for your contribution?
-Great! You don't have to apply for it. It's opt-in by default!
+Great! You don't have to apply for it. It's opt-out!
 
 ##### Don't want BTC? Just in for the glory?
 Cool! Just add the word `FREEBIE` somewhere in your **Git commit message.** (Note that Git commit message is not the same as GitHub's pull request description).
