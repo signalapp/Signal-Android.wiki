@@ -39,7 +39,7 @@ Because the reward is handled via email, please make sure that you have a workin
 If a BitHub reward email has already been sent to you and you didn't have a working email address in that specific commit, then consider the reward gone for good :crying_cat_face: :money_with_wings:
 
 ## How do I know if my contribution is eligible for the BitHub reward?
-If you have submitted a pull request, you already are eligible. BitHub rewards are opt-in by default. You don't have to ask or apply for them. Just make a contribution, open a pull request and when it has been merged you will receive it automatically to your Git commit email address.
+If you have submitted a pull request, you already are eligible. BitHub rewards are opt-out. You don't have to ask or apply for them. Just make a contribution, open a pull request and when it has been merged you will receive it automatically to your Git commit email address.
 
 ## I want to help for free!
 Awww... sweet! You can opt-out of the BitHub reward by adding the word `FREEBIE` in your Git commit message. Usually people add it to the last line as `// FREEBIE`.
