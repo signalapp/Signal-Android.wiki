@@ -164,7 +164,7 @@ user@host:$ docker run \
 ```
 Now you are inside the container.
 
-Grab the Signal's source code from GitHub and go to the repository directory:
+Grab Signal's source code from GitHub and go to the repository directory:
 ```
 root@container:# git clone https://github.com/WhisperSystems/Signal-Android.git
 root@container:# cd Signal-Android
@@ -212,8 +212,9 @@ If the build environment (i.e. `Dockerfile`) has not changed, you don't need to 
 If you cannot get things to work, please do not open an issue or comment on an existing issue at GitHub. Instead, ask for help at https://whispersystems.discoursehosting.net/c/development
 
 Some common issues why things may not work:
-- some pinned packages in the `Dockerfile` are not available anymore
-- you built the image with a wrong version of the `Dockerfile`
+- some pinned packages in the `Dockerfile` are not available anymore and building of the Docker image fails
+- the Android packages in the `Dockerfile` are outdated and compiling Signal fails
+- you built the Docker image with a wrong version of the `Dockerfile`
 - you didn't checkout the correct Signal version tag with Git before compiling
 - this guide is outdated
 - you are in a dream
