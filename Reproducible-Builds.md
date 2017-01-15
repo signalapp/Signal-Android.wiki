@@ -1,6 +1,8 @@
 # Reproducible Builds
 
+
 ## TL;DR
+
 You can just use these [instructions](https://whispersystems.org/blog/reproducible-android/) from the official announcement at Open Whisper System's blog:
 ```
 # Clone the Signal Android source repository
@@ -16,29 +18,67 @@ $ docker run --rm -v $(pwd):/project -w /project whispersystems/signal-android:0
 $ apkdiff/apkdiff.py build/output/apks/project-release-unsigned.apk path/to/SignalFromPlay.apk
 ```
 
+Note that the instructions above use a pre-built Signal Docker image from [Docker Hub](https://hub.docker.com/u/whispersystems/). If you wish to compile the image yourself, continue reading the longer version below.
+
+
+***
+
+
 ## Introduction
 
-Since version 3.15.0 Signal for Android has supported reproducible builds. This is achieved by replicating the build environment as a Docker container. You'll need to build and run the container, compile Signal inside the container and then compare the resulted APK to the APK that is distributed in the Google Play Store.
+Since version 3.15.0 Signal for Android has supported reproducible builds. This is achieved by replicating the build environment as a Docker image. You'll need to build the image, run a container instance of it, compile Signal inside the container and finally compare the resulted APK to the APK that is distributed in the Google Play Store.
 
-The command line parts in this guide are written for Linux but with some little modifications you can adapt them to OS X and Windows. In the following sections we will use `3.15.2` as an example Signal version. You'll just need to replace all occurrences of `3.15.2` with the version number you are about to verify.
+The command line parts in this guide are written for Linux but with some little modifications you can adapt them to macOS (OS X) and Windows. In the following sections we will use `3.15.2` as an example Signal version. You'll just need to replace all occurrences of `3.15.2` with the version number you are about to verify.
+
+
+## Setting up directories
+
+First let's create a new directory for this whole reproducible builds project. In your home folder (`~`), create a new directory called `reproducible-signal`.
+```
+user@host:$ mkdir ~/reproducible-signal
+```
+
+Next create another directory inside `reproducible-signal` called `apk-from-google-play-store`.
+```
+user@host:$ mkdir ~/reproducible-signal/apk-from-google-play-store
+```
+
+We will use this directory to share APKs between the host OS and the Docker container.
+
+Finally create one more directory inside `reproducible-signal` called `image-build-context`.
+```
+user@host:$ mkdir ~/reproducible-signal/image-build-context
+```
+
+This directory will be used later to build our Docker image.
+
 
 ## Getting the Google Play Store version of Signal APK
+
+To compare the APKs we of course need a version of Signal from the Google Play Store.
 
 First make sure that the Signal version you want to verify is installed on your Android device. You'll need `adb` for this part.
 
 Plug your device to your computer and run:
 ```
 user@host:$ adb shell pm path org.thoughtcrime.securesms
+```
+This will output something like:
+```
 package:/data/app/org.thoughtcrime.securesms-1/base.apk
 ```
+
 The output will tell you where the Signal APK is located in your device. (In this example the path is `/data/app/org.thoughtcrime.securesms-1/base.apk`)
 
-Now using this information, pull the APK from your device to your computer's home directory (`~`):
+Now using this information, pull the APK from your device to the `reproducible-signal/apk-from-google-play-store` directory you created before:
 ```
-user@host:$ adb pull /data/app/org.thoughtcrime.securesms-1/base.apk ~/Signal-3.15.2-from-Google-Play.apk
+user@host:$ adb pull \
+              /data/app/org.thoughtcrime.securesms-1/base.apk \
+              ~/reproducible-signal/apk-from-google-play-store/Signal-3.15.2.apk
 ```
 
 We will use this APK in the final part when we compare it with the self-built APK from GitHub.
+
 
 ## Installing Docker
 
@@ -48,33 +88,46 @@ Your platform might also have its own preferred way of installing Docker. E.g. U
 
 In the following sections we will assume that your Docker installation works without issues. So after installing, please make sure that everything is running smoothly before continuing.
 
-## Building a Docker container for Signal
+
+## Building a Docker image for Signal
 
 #### Grabbing the `Dockerfile`
 
-First you will need the `Dockerfile` for Signal Android. It comes bundled with Signal's source code. The `Dockerfile` contains instructions on how to automatically build a container for Signal. You just need to run it and it builds itself.
+First you will need the `Dockerfile` for Signal Android. It comes bundled with Signal's source code. The `Dockerfile` contains instructions on how to automatically build a Docker image for Signal. You just need to run it and it builds itself.
 
-To keep things simple, we will grab Signal's source as a zip file from https://github.com/WhisperSystems/Signal-Android/releases, unzip it to your home folder (`~`) and use the `Dockerfile` from the source directory.
+Download the `Dockerfile` to the `image-build-context` directory.
 
 ```
-user@host:$ cd ~
-user@host:$ wget https://github.com/WhisperSystems/Signal-Android/archive/v3.15.2.zip
-user@host:$ unzip v3.15.2.zip
-```
-
-#### Building the container
-
-In your home folder (`~`), create a new directory called `signal-build-context` and copy the `Dockerfile` there:
-```
-user@host:$ mkdir ~/signal-build-context
-user@host:$ cd ~/signal-build-context
-user@host:$ cp ~/Signal-Android-3.15.2/Dockerfile .
+user@host:$ wget -O ~/reproducible-signal/image-build-context/Dockerfile_v3.15.2 \
+                    https://raw.githubusercontent.com/WhisperSystems/Signal-Android/v3.15.2/Dockerfile
 ```
 
-While still inside the `signal-build-context` directory, build the container image based on the `Dockerfile`:
+Note that the `Dockerfile` is specific to the Signal version you want to compare to. Again you have to adjust the URL above to match the right version. (Though sometimes the file might not be up to date, see the [Possible errors section](#possible-errors))
+
+
+#### Building the image
+
+Now we have everything we need to build the Docker image for Signal. Go to the `image-build-context` directory:
+
 ```
-user@host:$ docker build --file Dockerfile --tag signal-android .
+user@host:$ cd ~/reproducible-signal/image-build-context
 ```
+
+And list the contents.
+```
+user@host:$ ls
+```
+The output should look like this:
+```
+Dockerfile_v3.15.2
+```
+
+Now in this directory build the image using `Dockerfile_v3.15.2`:
+```
+user@host:$ docker build --file Dockerfile_v3.15.2 --tag signal-android .
+```
+
+(Note that there is a dot at the end of that command!)
 
 Wait a few years for the build to finish... :construction_worker:
 
@@ -85,80 +138,81 @@ Wait a few years for the build to finish... :construction_worker:
 After the build has finished, you may wish to list your containers to see that it's really there:
 ```
 user@host:$ docker images
+```
+Output should look something like this:
+```
 REPOSITORY          TAG                 IMAGE ID            CREATED             VIRTUAL SIZE
 signal-android      latest              c6b84450b896        46 seconds ago      2.94 GB
 ubuntu              14.04.3             8693db7e8a00        9 weeks ago         187.9 MB
 ```
 
-#### Compiling Signal inside the container
 
-Next we will run the container, grab Signal's source code and compile Signal.
+## Compiling Signal inside a container
 
-Run your newly built Signal container and get a terminal session inside it:
+Next we will run a container of the image we just built, grab Signal's source code and compile Signal.
+
+To run a new container with an interactive ephemeral terminal session execute the following long command:
 ```
-user@host:$ docker run --name signal --interactive --tty signal-android
+user@host:$ docker run \
+              --name signal
+              --rm \
+              --interactive \
+              --tty \
+              --volume $(pwd)/apk-from-google-play-store:/signal-build/apk-from-google-play-store \
+              --workdir /signal-build \
+              signal-android
 ```
 Now you are inside the container.
 
-Grab Signal Android source code from GitHub and go to the repository directory:
+Grab the Signal's source code from GitHub and go to the repository directory:
 ```
-root@container:# cd ~
 root@container:# git clone https://github.com/WhisperSystems/Signal-Android.git
 root@container:# cd Signal-Android
 ```
 
-Before you can compile, you **must** ensure that you are at the right commit. In other words you **must** checkout to the version you wish to verify (here we are verifying 3.15.2):
+Before you can compile, you **must** ensure that you are at the right commit. In other words you **must** checkout the version you wish to verify (here we are verifying 3.15.2):
 ```
 root@container:# git checkout --quiet v3.15.2
 ```
 
 Now you may compile the release APK by running:
 ```
-root@container:# ./gradlew assembleRelease
+root@container:# ./gradlew clean assembleRelease
 ```
 This will take a few minutes :sleeping:
 
+
 #### Checking if the APKs match
 
-After the build has completed successfully we can compare if the APKs match. You can do this either inside the Signal container or in your host OS. In this guide we will do the comparison inside the container because the comparison tool requires Python and your host OS might not have it installed.
+After the build has completed successfully we can finally compare if the APKs match. For the comparison we need of course the Google Play Store version of Signal APK which you copied to the `apk-from-google-play-store` directory in the beginning of this guide. Because we used that directory as a `--volume` parameter for our container, we can see all the files in that directory within our container.
 
-For the comparison we need of course the Google Play Store version of Signal APK which you copied to your home directory in the beginning of this guide. So while keeping your Signal container running, open a terminal in your host system and run:
+So now we can just compare the APKs using the `apkdiff.py` tool:
 ```
-user@host:$ docker cp ~/Signal-3.15.2-from-Google-Play.apk signal:/root/
+root@container:# apkdiff/apkdiff.py \
+                   build/outputs/apk/Signal-Android-release-unsigned.apk \
+                   ../apk-from-google-play-store/Signal-3.15.2.apk
 ```
-(Note that copying files from your host system to a Docker container only works with Docker versions >=1.8. If you are running an older version of Docker, you have to do it the other way around.)
-
-Finally, using the `apkdiff.py` tool compare the two APKs:
+Output:
 ```
-root@container:# ~/Signal-Android-3.15.2/apkdiff/apkdiff.py ~/Signal-3.15.2-from-Google-Play.apk ~/Signal-Android-3.15.2/build/outputs/apk/Signal-Android-release-unsigned.apk
 APKs match!
 ```
 
-If you get `APKs match!`, you have successfully verified that the Google Play release matches with your own self-built version of Signal. Congratulations! :sparkles:
+If you get `APKs match!`, you have successfully verified that the Google Play release matches with your own self-built version of Signal. Congratulations! Your APKs are a match made in heaven! :sparkles:
 
 If you get `APKs don't match!`, you did something wrong in the previous steps.
 
-##### Possible errors
-- you built the container with an older version of `Dockerfile`
-- you didn't checkout to the correct version tag with Git before compiling
+
+#### Possible errors
+- some pinned packages in the `Dockerfile` are not available anymore
+- you built the image with a wrong version of the `Dockerfile`
+- you didn't checkout the correct Signal version tag with Git before compiling
 - this guide is outdated
 - you are in a dream
 
+
 ## Comparing next time
 
-You don't need to build the container every time you want to verify a new APK. You can reuse the old container provided that the build environment (`Dockerfile`) has not changed.
-
-In short, it looks something like this
-```
-user@host:$ docker start signal
-user@host:$ docker attach signal
-root@container:# cd ~/Signal-Android
-root@container:# git pull origin master
-root@container:# git checkout v3.141.592 # or whatever the new version number is
-root@container:# ./gradlew clean assembleRelease
-```
-
-And then compare with `apkdiff.py` as you did previously.
+If the build environment (i.e. `Dockerfile`) has not changed, you don't need to build the image again to verify a newer APK. You can just [run the container again](#compiling-signal-inside-the-container).
 
 
 ## Troubleshooting
