@@ -213,7 +213,7 @@ If you cannot get things to work, please do not open an issue or comment on an e
 
 Some common issues why things may not work:
 - some pinned packages in the `Dockerfile` are not available anymore and building of the Docker image fails
-- the Android packages in the `Dockerfile` are outdated and compiling Signal fails
+- the Android packages in the Docker image are outdated and compiling Signal fails
 - you built the Docker image with a wrong version of the `Dockerfile`
 - you didn't checkout the correct Signal version tag with Git before compiling
 - this guide is outdated
