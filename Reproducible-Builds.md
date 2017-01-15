@@ -102,7 +102,7 @@ user@host:$ wget -O ~/reproducible-signal/image-build-context/Dockerfile_v3.15.2
                     https://raw.githubusercontent.com/WhisperSystems/Signal-Android/v3.15.2/Dockerfile
 ```
 
-Note that the `Dockerfile` is specific to the Signal version you want to compare to. Again you have to adjust the URL above to match the right version. (Though sometimes the file might not be up to date, see the [Possible errors section](#possible-errors))
+Note that the `Dockerfile` is specific to the Signal version you want to compare to. Again you have to adjust the URL above to match the right version. (Though sometimes the file might not be up to date, see the [Troubleshooting section](#troubleshooting))
 
 
 #### Building the image
@@ -135,7 +135,7 @@ Wait a few years for the build to finish... :construction_worker:
 
 :calendar: :sleeping: 
 
-After the build has finished, you may wish to list your containers to see that it's really there:
+After the build has finished, you may wish to list all your Docker images to see that it's really there:
 ```
 user@host:$ docker images
 ```
@@ -199,15 +199,7 @@ APKs match!
 
 If you get `APKs match!`, you have successfully verified that the Google Play release matches with your own self-built version of Signal. Congratulations! Your APKs are a match made in heaven! :sparkles:
 
-If you get `APKs don't match!`, you did something wrong in the previous steps.
-
-
-#### Possible errors
-- some pinned packages in the `Dockerfile` are not available anymore
-- you built the image with a wrong version of the `Dockerfile`
-- you didn't checkout the correct Signal version tag with Git before compiling
-- this guide is outdated
-- you are in a dream
+If you get `APKs don't match!`, you did something wrong in the previous steps. See the [Troubleshooting section](#troubleshooting) for more info.
 
 
 ## Comparing next time
@@ -216,4 +208,12 @@ If the build environment (i.e. `Dockerfile`) has not changed, you don't need to 
 
 
 ## Troubleshooting
+
 If you cannot get things to work, please do not open an issue or comment on an existing issue at GitHub. Instead, ask for help at https://whispersystems.discoursehosting.net/c/development
+
+Some common issues why things may not work:
+- some pinned packages in the `Dockerfile` are not available anymore
+- you built the image with a wrong version of the `Dockerfile`
+- you didn't checkout the correct Signal version tag with Git before compiling
+- this guide is outdated
+- you are in a dream
