@@ -151,10 +151,10 @@ ubuntu              14.04.3             8693db7e8a00        9 weeks ago         
 
 Next we will run a container of the image we just built, grab Signal's source code and compile Signal.
 
-To run a new container with an interactive ephemeral terminal session execute the following long command:
+To run a new ephemeral container with an interactive terminal session execute the following long command:
 ```
 user@host:$ docker run \
-              --name signal
+              --name signal \
               --rm \
               --interactive \
               --tty \
