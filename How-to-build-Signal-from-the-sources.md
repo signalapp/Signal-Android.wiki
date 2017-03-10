@@ -2,11 +2,12 @@ _See also https://github.com/WhisperSystems/Signal-Android/blob/master/BUILDING.
 
 _The following information concentrates on compiling on **LINUX** or **OS X** machines. If you can and want to contribute information how to compile on other platforms: you are welcome to add such infos._
 
-### Prerequisites
+## Prerequisites
 * "Android SDK manager"
 * "Android Support Repository" - this need to be installed via the Android SDK manager
 * "Java Development Kit (JDK)" compiler for example openjdk-devel - JRE alone is not enough. At least version 7 of Java is required.
 
+## **LINUX** or **OS X**
 ### Build Signal (for experts who have all the prerequisites)
 ```
 # assuming your working directory is /work
@@ -92,4 +93,18 @@ jarsigner -verbose -keystore example.keystore Signal-Android-release-unsigned.ap
 # You can now use 'Signal-Android-release-unsigned.apk' and/or rename it to what you like.
 # cleaning up
 ./gradlew clean
+```
+## **WINDOWS**
+### Build Signal (for experts who have all the prerequisites)
+```
+# assuming your working directory is c:\work
+cd c:\work
+git clone https://github.com/WhisperSystems/Signal-Android.git Signal-Android
+cd Signal-Android
+# execute Gradle
+gradlew.bat build
+# If you see "BUILD SUCCESSFUL" then fetch and install your apk
+c:\work\Signal-Android\build\outputs\apk\Signal-website-debug-*.apk
+# cleaning up
+gradlew.bat clean
 ```
