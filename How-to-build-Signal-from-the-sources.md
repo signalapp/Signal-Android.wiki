@@ -6,6 +6,7 @@ _The following information concentrates on compiling on **LINUX** or **OS X** ma
 * "Android SDK manager"
 * "Android Support Repository" - this need to be installed via the Android SDK manager
 * "Java Development Kit (JDK)" compiler for example openjdk-devel - JRE alone is not enough. At least version 7 of Java is required.
+* "Git for Windows" - If you are running Windows, you will need git (https://git-scm.com/download/win) installed for this tutorial.  
 
 ## **LINUX** or **OS X**
 ### Build Signal (for experts who have all the prerequisites)
