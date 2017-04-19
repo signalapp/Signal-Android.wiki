@@ -6,12 +6,12 @@ If you want to both develop and use Signal applications at the same time, you ma
    1. Simply pair the device using the connected web camera, how you would pair it normally.
 3. If you **do not have** a web camera or **it isn't working properly with the AVD**, we are going to hack the Signal-Android code to not use the web camera at all, but use our hardcoded data of the QR code instead. We will remove the added code afterwards.
    1. Install [QtQR](https://launchpad.net/qr-tools). You may use any QR code image parser, I'm going to assume you have this one.
-   2. Open the `org.thoughtcrime.securesms.DeviceAddFragment` class in ADT.
-   3. Insert the following code at the beginning of the `run` method of the `ScanningThread` class (line 148 at the time of writing):
-      ```
+   2. Open the `org.thoughtcrime.securesms.qr.ScanningThread` class in Android Studio.
+   3. Insert the following code at the beginning of the `run` method of the `ScanningThread` class (line 60 at the time of writing):
+```
       if(true)
       {
-        scanListener.onUrlFound(Uri.parse("QR_CODE_CONTENT"));
+        scanListener.get().onQrDataFound("QR_CODE_CONTENT");
         return;
       }
 ```
@@ -23,13 +23,14 @@ If you want to both develop and use Signal applications at the same time, you ma
    9. Open QtQR. On bottom left, click _Decode_ and _Decode from File_, and choose the downloaded image.
    10. In the pop-up dialog, click _Edit_ and copy the contents of the text area on the left labeled as _Text to be encoded:_.
    11. Replace **QR_CODE_CONTENT** in the inserted Java code with the data you just copied. It should now look similar to this:
-      ```
+```
 ...
     @Override
     public void run() {
+
       if(true)
       {
-        scanListener.onUrlFound(Uri.parse("tsdevice:/?uuid=mkLeaJMYuHEZoyCe1234eA&pub_key=BTRflMuyMQRS%2F%2Bat9%2DQlkjYhPlq%2BtTK7VFG228My8RZj"));
+        scanListener.get().onQrDataFound("tsdevice:/?uuid=mkLeaJMYuHEZoyCe1234eA&pub_key=BTRflMuyMQRS%2F%2Bat9%2DQlkjYhPlq%2BtTK7VFG228My8RZj");
         return;
       }
 
@@ -40,6 +41,6 @@ If you want to both develop and use Signal applications at the same time, you ma
           while (scanning && previewFrame == null) {
 ...
 ```
-   12. Run the Signal-Android in your AVD, click on the menu, _Settings_, _Devices_ and the **+** button on bottom right.
+   12. Run the Signal-Android in your AVD, click on the menu in Signal, _Settings_, _Devices_ and the **+** button on bottom right.
    13. Confirm to pair the devices.
    14. You can now remove the added Java code and finish pairing your devices.
