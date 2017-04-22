@@ -12,7 +12,7 @@ $ git clone https://github.com/WhisperSystems/Signal-Android.git && cd Signal-An
 $ git checkout v[the version number]
 
 # Build using the Docker environment
-$ docker run --rm -v $(pwd):/project -w /project whispersystems/signal-android:0.5 ./gradlew clean assembleRelease
+$ docker run --rm -v $(pwd):/project -w /project whispersystems/signal-android:0.6 ./gradlew clean assembleRelease
 
 # Verify the APKs
 $ apkdiff/apkdiff.py build/outputs/apks/project-release-unsigned.apk path/to/SignalFromPlay.apk
