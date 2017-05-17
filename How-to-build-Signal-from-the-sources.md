@@ -79,6 +79,14 @@ cd Signal-Android
 # retry the build
 ./gradlew build
 
+# If you see "You have not accepted the license agreements of the following SDK components:" ...
+# ... you do not have the proper Android Build Tools installed. Look for the version number it needs
+# (it should say right under that last error line) and install the build-tools version corresponding
+# to that number.
+
+# retry the build
+./gradlew build
+
 # If you see "BUILD SUCCESSFUL" then locate your apks as
 /work/Signal-Android/build/outputs/apk/Signal-Android-debug-unaligned.apk and
 /work/Signal-Android/build/outputs/apk/Signal-Android-release-unsigned.apk
