@@ -108,7 +108,7 @@ adb logcat
 ```
 Please note that capturing raw log data with `adb` may expose private information such as your contacts' phone numbers.
 
-##### Screeshots with adb
+##### Screenshots with adb
 
 ```bash
 adb shell /system/bin/screencap -p /sdcard/screencap.png && adb pull /sdcard/screencap.png
