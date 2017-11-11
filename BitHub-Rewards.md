@@ -1,4 +1,8 @@
-# About BitHub Rewards
+# BitHub is no longer functional
+
+As of [September 4th 2017](https://github.com/WhisperSystems/Signal-Android/commit/258910504cc2fcc57b8868cb0ea210b21086d314), BitHub is no longer supported and will not give out rewards anymore. The documentation here is preserved in the unlikely event that BitHub is resurrected.
+
+# About BitHub Rewards (deprecated)
 
 ## TL;DR
 ##### Want Bitcoins for your contribution?
