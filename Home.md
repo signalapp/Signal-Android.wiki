@@ -3,6 +3,7 @@ _see also [General Questions](http://support.whispersystems.org/hc/en-us/categor
 * [[Using Signal]]
 * [[Code Style Guidelines]]
 * [[Submitting useful bug reports]]
+* [[Things to Check if Debug Log is Empty]]
 
 Community contributed material:
 
