@@ -1,5 +1,5 @@
 This is a collection of high quality articles in several languages from the press as well as blogs.
-It may be used in addition to the [Whisper Systems blog posts](https://whispersystems.org/blog/) to show people the TextSecure interface and functionality. If described, the technology as well as the encryption mechanisms should be presented correctly so they don't cause any confusion. If there are inaccuracies in an article, they should be pointed out in the description.
+It may be used in addition to the [Signal blog posts](https://signal.org/blog/) to show people the Signal interface and functionality. If described, the technology as well as the encryption mechanisms should be presented correctly so they don't cause any confusion. If there are inaccuracies in an article, they should be pointed out in the description.
 If you find a good article in your language, please add it!
 
 # English
@@ -23,3 +23,6 @@ If you find a good article in your language, please add it!
 * [Golem: Snowden empfiehlt Textsecure und Redphone](http://www.golem.de/news/verschluesselung-snowden-empfiehlt-textsecure-und-redphone-1403-105052.html)
 * [Zeit: Auf der Suche nach der perfekten Messaging-App](http://www.zeit.de/digital/mobil/2014-03/textsecure-hoccerxo-myenigma-cryptocat-vergleich)
 * Great article explaining different mobile encryption themes (behind paywall) [CT: Unter vier Augen](http://www.heise.de/artikel-archiv/ct/2014/08/172_Unter-vier-Augen)
+
+# Romanian
+* [Signal îți ține viața privată… privată!](https://apti.ro/apti-privacy-tricks-signal-mesagerie-instantanee)
