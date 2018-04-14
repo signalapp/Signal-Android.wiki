@@ -5,9 +5,10 @@ First, thank you many times over for taking the time to file a bug. For the repo
 >  _Title:_ | Signal messages jiggle in conversation list
 > ----------|--------------------------------------------
 >
-> I have:
-> - [x] searched open and closed issues for duplicates
-> - [x] read https://github.com/WhisperSystems/Signal-Android/wiki/Submitting-useful-bug-reports
+> - [x] I have searched open and closed issues for duplicates
+> - [x] I am submitting a bug report for existing functionality that does not work as intended
+> - [x] I have read https://github.com/signalapp/Signal-Android/wiki/Submitting-useful-bug-reports
+> - [x] This isn't a feature request or a discussion topic
 > 
 > - - - - - - - - - -
 >
@@ -43,7 +44,7 @@ First, thank you many times over for taking the time to file a bug. For the repo
 >
 > #### Link to debug log
 >
-> https://gist.github.com/anonymous/j166l3m3554635
+> https://debuglogs.org/2488708be425d005221703ff268214942480a2b4a7b856f30a63326b803144d1
 
 # Characteristics
 
