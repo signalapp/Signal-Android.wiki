@@ -62,8 +62,7 @@ Debug log is like a history which tells what Signal was doing while it was runni
 
 #### How to capture debug log
 1. Immediately after the bug has happened go to Signal's _**Settings -> Advanced -> Submit debug log**_
-1. Tap **Submit** to send the debug log to GitHub as an anonymous public log
-1. You will see a pop-up dialog with the link to your debug log
+1. Tap **Submit** to generate a URL link for the log
 1. Copy the link and paste it to your issue report
 
 Note: If you are using a passphrase and the bug appears before you can successfully unlock the app you can capture a debug log directly via the menu in the passphrase screen. If you cannot access any of Signal's debug log menus please see [how to capture debug logs with `adb`](#debug-logs-with-adb) below.
