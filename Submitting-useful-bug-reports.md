@@ -83,11 +83,11 @@ Please note that by default Signal disables taking screenshots. To enable them g
 
 ### App state
 * What are the relevant preferences that you have set that may be related to the issue? Some examples:
- * Signal messages and calls registered
- * MMS settings
- * Passphrase
- * Theme
- * Message trimming
+  * Signal messages and calls registered
+  * MMS settings
+  * Passphrase
+  * Theme
+  * Message trimming
 * If this is a bug involving a second party, what's their device/app info and app state?
 
 ### Finished!
