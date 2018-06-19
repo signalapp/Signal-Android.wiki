@@ -5,7 +5,6 @@ If you find a good article in your language, please add it!
 # English
 * [A comparison of several "secure" messengers by Joshua Lund](https://missingm.co/2014/02/fighting-dishfire-the-state-of-mobile-cross-platform-encrypted-messaging)
 * [Tomsguide: How to Use TextSecure to Send Encrypted Text Messages](http://www.tomsguide.com/us/how-to-textsecure-encrypted-texts,news-18475.html)
-* [Motherboard: TextSecure Is the Easiest Encryption App To Use (So Far)](http://motherboard.vice.com/en_ca/blog/textsecure-is-the-easiest-encryption-app-to-use-so-far)
 * [Forbes: Edward Snowden Implores Tech Community To Build More Secure Products](http://www.forbes.com/sites/kashmirhill/2014/03/10/edward-snowden-implores-tech-community-to-build-more-secure-products/)
 * Older phone interview with Moxie Marlinspike by [Security Weekly: Moxie Marlinspike on Android Security - Episode 245](http://blip.tv/securityweekly/moxie-marlinspike-on-android-security-episode-245-5211965)
 * [NPR Interview with Moxie Marlinspike and Nico Sell (Wickr)](http://www.npr.org/blogs/money/2014/09/12/347179145/episode-568-snoops-hackers-and-tin-foil-hats)
