@@ -68,7 +68,7 @@ The debug log describes what Signal was doing while it was running. If you captu
 Note: If you are using a passphrase and the bug appears before you can successfully unlock the app, you can capture a debug log directly via the menu in the passphrase screen. You can also [capture debug logs with `adb`](#debug-logs-with-adb) if you cannot access any of Signal's debug log menus.
 
 #### Debug log privacy
-Debug logs captured within Signal are stripped of personal information. However, please note that the last three digits of phone numbers may be visible in the logs (e.g. `+1 555 34557` will show as `+******557`). This is to help differentiate between different contacts when analyzing a log.
+Debug logs captured within Signal are stripped of personal information. However, please note that the last three digits of phone numbers may be visible in the logs (e.g. `+1 555 34557` will show as `+******557`). This is to help differentiate between contacts when analyzing a log.
 
 ### Add a screenshot
 Sometimes a picture is worth a thousand lines of debug logs, but this doesn't mean that you shouldn't add a debug log too :). If the problem is visual and difficult to describe, a screenshot can go a long way. Different Android vendors have different ways of taking screenshots. Please check how to do it on your specific device. Usually it's a combination of pressing the volume buttons and power button at the same time.
