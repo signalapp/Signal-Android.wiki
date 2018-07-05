@@ -14,7 +14,7 @@ First, thank you many times over for taking the time to file a bug. For the repo
 >
 > #### Bug description
 >
-> Everytime there's a food commercial my messages start jiggling.
+> Every time there's a food commercial my messages start jiggling.
 >
 > #### Steps to reproduce
 >
@@ -22,7 +22,7 @@ First, thank you many times over for taking the time to file a bug. For the repo
 > - Go to the main conversation list
 > - A commercial about food comes on the television in the other room
 >
-> **Actual result:** Signal messages start to jiggle in the conversation list for a couple seconds
+> **Actual result:** Signal messages start to jiggle in the conversation list for a couple seconds.
 >
 > **Expected result:** Nothing should happen. Messages should just stay as they are.
 >
@@ -52,28 +52,28 @@ First, thank you many times over for taking the time to file a bug. For the repo
 Before submitting a new issue please search if someone has already opened an issue about the same topic. Don't forget to search for both open and closed issues as GitHub only searches for open issues by default. (You may also wish to check out GitHub's [help article about search](https://help.github.com/articles/searching-issues/) to get more accurate results.)
 
 ### Come up with a concise and descriptive title
-A good title sums the issue in a few words and makes it easily searchable. There's no need to use tags such as _"[Feature]"_ in the titles. Speaking of search: did you try searching duplicate issues by using your title as search keywords?
+A good title summarizes the issue in a few words and makes it easily searchable. There's no need to use tags such as _"[Feature]"_ in the titles. Speaking of search: Did you try searching duplicate issues by using your title as search keywords?
 
 ### Try to reproduce the bug
-To fix an issue the developers need to see the bug themselves. Try to find the exact conditions and steps that make the bug happen and then write them down on your issue report. Following your steps the developers can hopefully recreate the bug on their own device and fix it.
+The developers need to see the bug in order to fix it. Try to find the exact conditions and steps that trigger the bug and add them to your issue report. Ideally, the developers can follow your steps and recreate the bug on their own device.
 
 ### Capture a debug log
-Debug log is like a history which tells what Signal was doing while it was running. If you capture a debug log **immediately** after the bug has happened the developers can use the log to see exactly what was going on in your installation of Signal. Even in the case where you know the exact steps that cause the bug it doesn't guarantee that the same steps cause the bug on the developer's device. Thus it is always helpful to add a debug log to your issue report.
+The debug log describes what Signal was doing while it was running. If you capture a debug log **immediately** after a bug occurs, the developers can use the log to see exactly what was going on in your installation of Signal. Even in the case where you know the exact steps that cause the bug on your device, that doesn't guarantee that the same steps will cause the bug on the developer's device. It is always helpful to add a debug log to your issue report.
 
-#### How to capture debug log
-1. Immediately after the bug has happened go to Signal's _**Settings -> Advanced -> Submit debug log**_
+#### How to capture a debug log
+1. Immediately after the bug has happened go to _**Signal Settings -> Advanced -> Submit debug log**_
 1. Tap **Submit** to generate a URL link for the log
-1. Copy the link and paste it to your issue report
+1. Copy the link and paste it in your issue report
 
-Note: If you are using a passphrase and the bug appears before you can successfully unlock the app you can capture a debug log directly via the menu in the passphrase screen. If you cannot access any of Signal's debug log menus please see [how to capture debug logs with `adb`](#debug-logs-with-adb) below.
+Note: If you are using a passphrase and the bug appears before you can successfully unlock the app, you can capture a debug log directly via the menu in the passphrase screen. You can also [capture debug logs with `adb`](#debug-logs-with-adb) if you cannot access any of Signal's debug log menus.
 
 #### Debug log privacy
-Debug logs captured within Signal are stripped from personal information. However please note that the last three digits of your and your contacts phone numbers may be visible in the logs. E.g. `+1 555 34557` will show as `+******557` in the log. This is to help differentiate the contacts when analysing a log.
+Debug logs captured within Signal are stripped of personal information. However, please note that the last three digits of phone numbers may be visible in the logs (e.g. `+1 555 34557` will show as `+******557`). This is to help differentiate between different contacts when analyzing a log.
 
 ### Add a screenshot
-Sometimes a picture is worth a thousand lines of debug logs (this doesn't mean that you shouldn't add a debug log too :). If the problem is visual and difficult to describe a screenshot can come a long way. Different Android vendors have different ways of taking screenshots. Please check how to do it on your specific device. Usually it's a combination of pressing the volume buttons and power button at the same time.
+Sometimes a picture is worth a thousand lines of debug logs, but this doesn't mean that you shouldn't add a debug log too :). If the problem is visual and difficult to describe, a screenshot can go a long way. Different Android vendors have different ways of taking screenshots. Please check how to do it on your specific device. Usually it's a combination of pressing the volume buttons and power button at the same time.
 
-Please note that by default Signal disables taking screenshots. To enable them go to **Settings -> Privacy** and disable **Screen security**.
+You may need to toggle the **Screen security** option in Signal's Privacy settings before taking a screenshot.
 
 
 ### Device and app information
@@ -83,7 +83,7 @@ Please note that by default Signal disables taking screenshots. To enable them g
 
 ### App state
 * What are the relevant preferences that you have set that may be related to the issue? Some examples:
-  * Signal messages and calls registered
+  * Registration state for Signal messages and calls
   * MMS settings
   * Passphrase
   * Theme
@@ -106,7 +106,7 @@ Here are some advanced ways to get more information from your device.
 ```bash
 adb logcat
 ```
-Please note that capturing raw log data with `adb` may expose private information such as your contacts' phone numbers.
+Capturing raw log data with `adb` may expose private information like phone numbers. Please review your `adb` debug logs before submission.
 
 ##### Screenshots with adb
 
@@ -126,7 +126,7 @@ adb pull /sdcard/screenrecord.mp4
 
 ###### Animated gifs
 
- If you have ffmpeg and imagemagick, you can quickly convert to gif with:
+ If you have ffmpeg and imagemagick, you can quickly convert a video into an animated gif:
 
 ```bash
 ffmpeg -i screenrecord.mp4 -r 10 screenrecord%05d.png
