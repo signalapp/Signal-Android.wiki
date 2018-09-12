@@ -1,4 +1,4 @@
-_see also [General Questions](https://support.signal.org/hc/en-us/categories/201644327-General) in our [Support Center](https://support.signal.org/)._
+_see also our [Support Center](https://support.signal.org/)._
 
 * [[Code Style Guidelines]]
 * [[Submitting useful bug reports]]
