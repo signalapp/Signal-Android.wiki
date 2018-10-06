@@ -151,6 +151,12 @@ ubuntu              14.04.3             8693db7e8a00        9 weeks ago         
 
 Next we will run a container of the image we just built, grab Signal's source code and compile Signal.
 
+First go to the `reproducible-signal` directory:
+
+```
+user@host:$ cd ~/reproducible-signal/
+```
+
 To run a new ephemeral container with an interactive terminal session execute the following long command:
 ```
 user@host:$ docker run \
