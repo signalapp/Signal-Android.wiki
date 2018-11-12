@@ -1,4 +1,4 @@
-Below is the schema of the `sms` and `mms` tables in `messages.db`.
+**Below is the schema of the `sms` and `mms` tables in `messages.db`.
 
 ```sql
 CREATE TABLE sms (
@@ -78,4 +78,4 @@ CREATE INDEX mms_read_and_thread_id_index ON mms(read,thread_id);
 CREATE INDEX mms_message_box_index ON mms (msg_box);
 CREATE INDEX mms_date_sent_index ON mms (date);
 CREATE INDEX mms_thread_date_index ON mms (thread_id, date_received);
-```
+```++
