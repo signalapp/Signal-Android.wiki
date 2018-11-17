@@ -1,4 +1,4 @@
-First, thank you many times over for taking the time to file a bug. For the report to be most effective, we've noticed the following characteristics help us get to a solution the fastest.
+First, thank you many times over for taking the time to file a bug. If you came here to submit a feature request, head on to https://support.signal.org/hc/en-us/requests/new . For the report to be most effective, we've noticed the following characteristics help us get to a solution the fastest.
 
 # TL;DR example issue
 
