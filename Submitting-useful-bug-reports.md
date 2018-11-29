@@ -1,4 +1,6 @@
-First, thank you many times over for taking the time to file a bug. If you came here to submit a feature request, head on to https://support.signal.org/hc/en-us/requests/new . For the report to be most effective, we've noticed the following characteristics help us get to a solution the fastest.
+First, thank you many times over for taking the time to file a bug. For the report to be most effective, we've noticed the following characteristics help us get to a solution the fastest.
+
+Note that bug reports should only be submitted for existing functionality that does not work as intended. If you came here to submit a feature request or discussion topic, head on to https://support.signal.org/hc/en-us/requests/new or https://community.signalusers.org/.
 
 # TL;DR example issue
 
