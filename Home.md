@@ -6,7 +6,7 @@ _see also our [Support Center](https://support.signal.org/)._
 
 Community-contributed material:
 
-* [[Welcome to the Signal Community]]
+* [Welcome to the Signal Community](https://community.signalusers.org/t/welcome-to-the-community/8)
 * [[Publicity material]]
 * [[How to build Signal from the sources]] - For newbies and experts
 * [[Translation workflow]] - How message keys and translations are handled
