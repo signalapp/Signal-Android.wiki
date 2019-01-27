@@ -9,6 +9,7 @@ If you find a good article in your language, please add it!
 * Older phone interview with Moxie Marlinspike by [Security Weekly: Moxie Marlinspike on Android Security - Episode 245](http://blip.tv/securityweekly/moxie-marlinspike-on-android-security-episode-245-5211965)
 * [NPR Interview with Moxie Marlinspike and Nico Sell (Wickr)](http://www.npr.org/blogs/money/2014/09/12/347179145/episode-568-snoops-hackers-and-tin-foil-hats)
 * [How to: Use Signal for Android](https://ssd.eff.org/en/module/how-use-signal-android)
+* [Cybersecurity for the People](https://theintercept.com/2017/05/01/cybersecurity-for-the-people-how-to-keep-your-chats-truly-private-with-signal/)
 
 # Spanish
 * [La Vanguardia: La app de mensajería segura Signal llega a Android](http://www.lavanguardia.com/tecnologia/moviles-dispositivos/aplicaciones/20151105/54438614701/signal-android.html)
