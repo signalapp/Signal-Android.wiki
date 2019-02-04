@@ -65,15 +65,15 @@ user@host:$ adb shell pm path org.thoughtcrime.securesms
 ```
 This will output something like:
 ```
-package:/data/app/org.thoughtcrime.securesms-1/base.apk
+package:/data/app/org.thoughtcrime.securesms-aWRzcGlzcG9wZA==/base.apk
 ```
 
-The output will tell you where the Signal APK is located in your device. (In this example the path is `/data/app/org.thoughtcrime.securesms-1/base.apk`)
+The output will tell you where the Signal APK is located in your device. (In this example the path is `/data/app/org.thoughtcrime.securesms-aWRzcGlzcG9wZA==/base.apk`)
 
 Now using this information, pull the APK from your device to the `reproducible-signal/apk-from-google-play-store` directory you created before:
 ```
 user@host:$ adb pull \
-              /data/app/org.thoughtcrime.securesms-1/base.apk \
+              /data/app/org.thoughtcrime.securesms-aWRzcGlzcG9wZA==/base.apk \
               ~/reproducible-signal/apk-from-google-play-store/Signal-3.15.2.apk
 ```
 
