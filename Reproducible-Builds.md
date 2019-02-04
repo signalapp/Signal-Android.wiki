@@ -234,3 +234,10 @@ Some common issues why things may not work:
 - you didn't checkout the correct Signal version tag with Git before compiling
 - this guide is outdated
 - you are in a dream
+
+If you ran the modified `apkdiff3.py` file and got a result like this
+```Manifest lengths differ!
+Sorted manifests don't match, META-INF/android.arch.core_runtime.version vs META-INF/YOURKEY.RSA
+APKs don't match!
+```
+You have run into this issue: https://issuetracker.google.com/issues/110237303. Try to add `resources.arsc` to the list of ignored files and compare again.
