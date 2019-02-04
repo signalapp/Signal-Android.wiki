@@ -192,10 +192,20 @@ This will take a few minutes :sleeping:
 
 After the build has completed successfully we can finally compare if the APKs match. For the comparison we need of course the Google Play Store version of Signal APK which you copied to the `apk-from-google-play-store` directory in the beginning of this guide. Because we used that directory as a `--volume` parameter for our container, we can see all the files in that directory within our container.
 
-So now we can just compare the APKs using the `apkdiff.py` tool:
+So now we can compare the APKs using the `apkdiff.py` tool.
+
+Note that the original Python script is currently outdated. It was written for Python 2 and since October 2018 the signing process of the APK has also changed. As of this writing (February 4, 2019) the script has still not been updated but you can use this [minimally modified](https://github.com/signalapp/Signal-Android/pull/8576/files) script authored by @oittaa: https://github.com/oittaa/reproducible-signal/blob/47800e8e9b0a0235c0eb94a5454ad5b56e88d994/apkdiff3.py
+
+Fetch the modified script:
 ```
-root@container:# apkdiff/apkdiff.py \
-                   build/outputs/apk/Signal-Android-release-unsigned.apk \
+root@container:# wget -O /signal-build/apkdiff3.py \
+https://raw.githubusercontent.com/oittaa/reproducible-signal/47800e8e9b0a0235c0eb94a5454ad5b56e88d994/apkdiff3.py
+```
+
+And run it to compare:
+```
+root@container:# python3 ../apkdiff3.py \
+                   build/outputs/apk/play/release/*play-release-unsigned*.apk \
                    ../apk-from-google-play-store/Signal-3.15.2.apk
 ```
 Output:
