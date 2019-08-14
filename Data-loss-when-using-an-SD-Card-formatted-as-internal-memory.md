@@ -10,8 +10,11 @@ formatted with
 *  sm partition disk:179,64 mixed 67
 
 There is no problem to move Signal to the "SD-Card internal Memory"
-Signal will not recognize the login data, the Phone number and the stored chats and medias,  if there is an update installed.
+
+But Signal will not recognize the login data, the Phone number and the stored chats and medias,  if there is an update installed.
+
 A new registration process with phone number and SMS is necessary
 
 The data are lost at the phone but not at the Signal app (Linux Debian Stretch)
+
 I am aware that this is uncommon trick, but it is useful 
