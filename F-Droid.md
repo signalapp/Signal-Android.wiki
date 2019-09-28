@@ -4,7 +4,7 @@ The GitHub issues are only for bugs,
 and feature request should go to forum.
 https://community.signalusers.org/search?q=F-droid
 
-Nevertheless user kept asking via issues:  
+Nevertheless users kept asking via issues:  
 #9044 #8469 #7505 #7988 #6292 #5995 #5853 #4430 #3954 #3435 #2858 #525 #281 #127
 
 There is already alternative to Google Play available   
@@ -17,6 +17,6 @@ https://gitlab.com/fdroid/rfp/issues/451
 
 
 ---
-This page is created by non-project member, see #9044  
+This page is created by non-project member to have current status, see #9044  
  
 If you not project member, and don't have references for your knowledge, please add this below this line.
