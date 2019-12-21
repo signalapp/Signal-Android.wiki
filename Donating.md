@@ -1,1 +1,1 @@
-The Freedom of the Press Foundation is running a crowd-funding campaign. You can donate [here](https://freedom.press/crowdfunding/signal/)
+Donate to Signal [here](https://signal.org/donate/)
