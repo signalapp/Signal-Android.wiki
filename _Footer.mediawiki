@@ -1,1 +1,0 @@
-**_TextSecure/AndroidManifest.xml_**
