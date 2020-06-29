@@ -8,7 +8,7 @@ If you want to both develop and use Signal applications at the same time, you ma
    1. Install [QtQR](https://launchpad.net/qr-tools). You may use any QR code image parser, I'm going to assume you have this one.
    2. Open the `org.thoughtcrime.securesms.qr.ScanningThread` class in Android Studio.
    3. Insert the following code at the beginning of the `run` method of the `ScanningThread` class (line 60 at the time of writing):
-```
+```java
       if(true)
       {
         scanListener.get().onQrDataFound("QR_CODE_CONTENT");
@@ -23,7 +23,7 @@ If you want to both develop and use Signal applications at the same time, you ma
    9. Open QtQR. On bottom left, click _Decode_ and _Decode from File_, and choose the downloaded image.
    10. In the pop-up dialog, click _Edit_ and copy the contents of the text area on the left labeled as _Text to be encoded:_.
    11. Replace **QR_CODE_CONTENT** in the inserted Java code with the data you just copied. It should now look similar to this:
-```
+```java
 ...
     @Override
     public void run() {
