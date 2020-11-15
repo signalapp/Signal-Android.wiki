@@ -20,7 +20,7 @@ When asked for permission to distribute a custom build of the Signal Android app
 
 >Concerning F-Droid, we already providing an auto-updating APK directly from our site [sic], and we really don't want forked versions of the app maintained by other parties connecting to our servers. Not only could the users using the forked version have a subpar experience, but the people they're talking to (using official clients) could also have a subpar experience (for example, an official client could try to send a new kind of message that the fork, having fallen out of date, doesn't support). I know you say you'd advocate for a build expiry, but you know how things go. Of course you have our full support if you'd like to fork Signal, name it something else, and use your own servers.
 
-Please note that Signal only uses GitHub issues to keep track of bug reports. Questions, comments, and feature request belong on the Signal Community Forum: https://community.signalusers.org
+Please note that Signal only uses GitHub issues to keep track of bug reports. Questions, comments, and feature requests belong on the Signal Community Forum: https://community.signalusers.org
 
 Issue within F-Droid RFP tracker [ref](https://github.com/signalapp/Signal-Android/issues/9044#issuecomment-535425169)
 https://gitlab.com/fdroid/rfp/issues/451
