@@ -11,4 +11,4 @@ Community-contributed material:
 * [[How to build Signal from the sources]] - For newbies and experts
 * [[Translation workflow]] - How message keys and translations are handled
 * [[Pairing your Android Virtual Device with the desktop version]]
-* [Reproducible Builds](https://github.com/signalapp/Signal-Android/blob/master/ReproducibleBuilds.md)
+* [Reproducible Builds](https://github.com/signalapp/Signal-Android/blob/master/reproducible-builds/README.md)
