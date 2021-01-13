@@ -1,4 +1,4 @@
-_See also https://github.com/WhisperSystems/Signal-Android/blob/master/BUILDING.md_
+_See also https://github.com/signalapp/Signal-Android/tree/master/reproducible-builds_
 
 _The following information concentrates on compiling on **LINUX**, **OS X** or **Windows** machines. If you can and want to contribute information how to compile on other platforms: you are welcome to add such infos._
 
