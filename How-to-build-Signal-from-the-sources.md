@@ -5,7 +5,7 @@ _The following information concentrates on compiling on **LINUX**, **OS X** or *
 ## Prerequisites
 * "Android SDK manager"
 * "Android Support Repository" - this need to be installed via the Android SDK manager
-* "Java Development Kit (JDK)" compiler for example openjdk-devel - JRE alone is not enough. At least version 7 of Java is required.
+* "Java Development Kit (JDK)" compiler for example openjdk-devel - JRE alone is not enough. At least version 7 of Java is required. Note that unit tests will not work with versions of Java higher than 8.
 * "Git for Windows" - If you are running Windows, you will need git (https://git-scm.com/download/win) installed for this tutorial.  
 
 ## **LINUX** or **OS X**
