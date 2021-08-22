@@ -2,7 +2,10 @@ _see also our [Support Center](https://support.signal.org/)._
 
 * [[Code Style Guidelines]]
 * [[Submitting useful bug reports]]
-* [[Things to Check if Debug Log is Empty]]
+<!--- * [[Things to Check if Debug Log is Empty]] 
+This page was deleted by https://github.com/greyson-signal
+This link is no longer valid
+-->
 
 Community-contributed material:
 
