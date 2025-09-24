@@ -23,8 +23,7 @@ If you're interested in a life of peace and tranquility, stick with the standard
 
 ## Contributing Translations
 Interested in helping to translate Signal? Contribute here:
-
-https://www.transifex.com/projects/p/signal-android/
+https://community.signalusers.org/c/translation-feedback/
 
 ## Contributing Code
 
