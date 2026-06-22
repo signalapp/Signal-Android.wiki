@@ -1,1 +1,0 @@
-This introduction document has moved to the [Signal Community Forum](https://community.signalusers.org/t/welcome-to-the-community/8).
