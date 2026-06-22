@@ -1,1 +1,0 @@
-See: https://whispersystems.org/docs/
