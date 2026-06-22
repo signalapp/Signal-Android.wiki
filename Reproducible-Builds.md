@@ -1,3 +1,1 @@
-# Reproducible Builds
-
-This page is now hosted in the main repository here: [Reproducible Builds](https://github.com/signalapp/Signal-Android/blob/master/reproducible-builds).
+See https://github.com/signalapp/Signal-Android/tree/main/reproducible-builds for information.
