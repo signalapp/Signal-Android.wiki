@@ -1,1 +1,1 @@
-See https://github.com/signalapp/Signal-Android/tree/master/reproducible-builds for information.
+See https://github.com/signalapp/Signal-Android/tree/main/reproducible-builds for information.
